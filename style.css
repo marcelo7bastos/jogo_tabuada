@@ -1,0 +1,548 @@
+:root {
+  --azul: #2457c5;
+  --azul-escuro: #173a83;
+  --verde: #1f8a54;
+  --verde-claro: #dff7e7;
+  --amarelo: #f7c948;
+  --vermelho: #c73535;
+  --texto: #1d2733;
+  --suave: #f4f7fb;
+  --linha: #d9e2ec;
+  --branco: #ffffff;
+  --sombra: 0 18px 45px rgba(29, 39, 51, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  background: linear-gradient(180deg, #eef6ff 0%, #f9fbf5 100%);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+:focus-visible {
+  outline: 4px solid rgba(247, 201, 72, 0.9);
+  outline-offset: 3px;
+}
+
+.app {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.tela {
+  display: none;
+}
+
+.tela-ativa {
+  display: grid;
+}
+
+.tela[hidden] {
+  display: none;
+}
+
+#tela-inicial,
+#tela-final {
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.painel-inicial,
+.fim-card,
+.ranking-bloco,
+.area-principal,
+.painel-lateral {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+}
+
+.painel-inicial,
+.fim-card,
+.ranking-bloco {
+  padding: 28px;
+}
+
+.marca {
+  margin: 0 0 8px;
+  color: var(--verde);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  color: var(--azul-escuro);
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  color: var(--azul-escuro);
+}
+
+.texto-grande {
+  max-width: 620px;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.formulario-inicio,
+.formulario-resposta {
+  display: grid;
+  gap: 10px;
+}
+
+.formulario-inicio {
+  max-width: 360px;
+  margin-top: 28px;
+}
+
+label {
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 52px;
+  border: 2px solid #b9c7d6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 1.2rem;
+}
+
+.mensagem-validacao {
+  min-height: 24px;
+  margin: 0;
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.botao {
+  min-height: 52px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.botao-principal {
+  color: var(--branco);
+  background: var(--azul);
+}
+
+.botao-principal:hover {
+  background: var(--azul-escuro);
+}
+
+.botao-secundario {
+  color: var(--azul-escuro);
+  background: #e6eefb;
+}
+
+.instrucoes {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linha);
+}
+
+.ranking-lista,
+.historico-lista {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.ranking-lista li,
+.historico-lista li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+  line-height: 1.35;
+}
+
+.ranking-lista li:last-child,
+.historico-lista li:last-child {
+  border-bottom: 0;
+}
+
+.lista-vazia {
+  color: #5d6b78;
+  list-style: none;
+}
+
+.topo-jogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.topo-jogo h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.layout-jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+}
+
+.area-principal {
+  overflow: hidden;
+}
+
+.pergunta-bloco {
+  padding: 24px;
+}
+
+.tempo-linha {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.barra-tempo {
+  height: 16px;
+  overflow: hidden;
+  background: #e7edf5;
+  border-radius: 999px;
+}
+
+#barra-tempo-preenchida {
+  width: 100%;
+  height: 100%;
+  background: var(--verde);
+  transition: width 0.2s linear, background-color 0.2s linear;
+}
+
+.pergunta {
+  margin: 28px 0 18px;
+  color: var(--azul-escuro);
+  font-size: clamp(2.4rem, 8vw, 5.2rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.formulario-resposta {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.formulario-resposta label {
+  grid-column: 1 / -1;
+}
+
+.feedback {
+  min-height: 34px;
+  margin: 18px 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.feedback.acerto {
+  color: var(--verde);
+}
+
+.feedback.erro,
+.feedback.tempo {
+  color: var(--vermelho);
+}
+
+.cenario {
+  position: relative;
+  min-height: 230px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #bfe7ff 0%, #e8f8ff 56%, #dff7e7 57%, #f8fff6 100%);
+  border-top: 1px solid var(--linha);
+}
+
+.chao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 48px;
+  height: 7px;
+  background: #6b8f3b;
+}
+
+.personagem {
+  position: absolute;
+  left: 54px;
+  bottom: 55px;
+  width: 92px;
+  height: 64px;
+  border-radius: 36px 42px 18px 20px;
+  background: #2f9e66;
+  box-shadow:
+    inset 0 -9px 0 rgba(0, 0, 0, 0.12),
+    0 6px 0 rgba(47, 158, 102, 0.22);
+}
+
+.personagem::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  right: -4px;
+  width: 44px;
+  height: 42px;
+  border-radius: 24px 24px 18px 12px;
+  background:
+    radial-gradient(circle at 28px 14px, #101820 0 4px, transparent 5px),
+    radial-gradient(circle at 35px 27px, #ffffff 0 3px, transparent 4px),
+    #35b471;
+}
+
+.personagem::after {
+  content: "";
+  position: absolute;
+  left: -35px;
+  bottom: 13px;
+  width: 46px;
+  height: 25px;
+  border-radius: 32px 0 0 18px;
+  transform: rotate(-10deg);
+  background: #2f9e66;
+}
+
+.obstaculo {
+  position: absolute;
+  right: -56px;
+  bottom: 55px;
+  width: 44px;
+  height: 70px;
+  border-radius: 18px 18px 8px 8px;
+  background: #7a5a33;
+  box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.obstaculo::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: -8px;
+  width: 60px;
+  height: 34px;
+  border-radius: 28px 28px 14px 14px;
+  background:
+    radial-gradient(circle at 13px 16px, #78b843 0 12px, transparent 13px),
+    radial-gradient(circle at 30px 10px, #83c24a 0 14px, transparent 15px),
+    radial-gradient(circle at 47px 18px, #6faa3d 0 11px, transparent 12px);
+}
+
+.personagem .perna,
+.personagem .braco {
+  display: none;
+}
+
+.personagem::selection,
+.obstaculo::selection {
+  background: transparent;
+}
+
+.personagem.pulando {
+  animation: pulo 0.65s ease-out;
+}
+
+.personagem.colisao {
+  animation: colisao 0.45s ease-in-out;
+}
+
+.personagem {
+  background-image:
+    linear-gradient(#215f41, #215f41),
+    linear-gradient(#215f41, #215f41);
+  background-repeat: no-repeat;
+  background-size: 17px 24px, 17px 24px;
+  background-position: 28px 54px, 59px 54px;
+}
+
+.painel-lateral {
+  padding: 20px;
+}
+
+.placar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.placar div {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--suave);
+  text-align: center;
+}
+
+.placar span {
+  display: block;
+  margin-bottom: 6px;
+  color: #52616f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.placar strong {
+  color: var(--azul-escuro);
+  font-size: 1.55rem;
+}
+
+.historico-bloco {
+  margin-top: 24px;
+}
+
+.resumo-final {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.resumo-final div {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--suave);
+}
+
+.resumo-final dt {
+  color: #52616f;
+  font-weight: 700;
+}
+
+.resumo-final dd {
+  margin: 8px 0 0;
+  color: var(--azul-escuro);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.acoes-final {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@keyframes obstaculo-correndo {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100vw - 180px));
+  }
+}
+
+.obstaculo-correndo {
+  animation-name: obstaculo-correndo;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes pulo {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-92px);
+  }
+}
+
+@keyframes colisao {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-8px);
+  }
+  40%, 80% {
+    transform: translateX(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .app {
+    width: min(100% - 20px, 720px);
+    padding: 10px 0 22px;
+  }
+
+  #tela-inicial,
+  #tela-final,
+  .layout-jogo {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-inicial,
+  .fim-card,
+  .ranking-bloco,
+  .pergunta-bloco,
+  .painel-lateral {
+    padding: 18px;
+  }
+
+  .formulario-resposta {
+    grid-template-columns: 1fr;
+  }
+
+  .cenario {
+    min-height: 185px;
+  }
+
+  .personagem {
+    left: 32px;
+  }
+
+  .placar,
+  .resumo-final {
+    grid-template-columns: 1fr;
+  }
+
+  .topo-jogo {
+    align-items: stretch;
+  }
+}

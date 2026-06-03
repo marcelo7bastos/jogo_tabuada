@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabuada Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="tela-inicial" class="tela tela-ativa" aria-labelledby="titulo-inicial">
+      <div class="painel-inicial">
+        <div>
+          <p class="marca">Jogo educativo</p>
+          <h1 id="titulo-inicial">Tabuada Run</h1>
+          <p class="texto-grande">Resolva multiplicacoes para fazer o personagem pular os obstaculos.</p>
+        </div>
+
+        <form id="form-inicio" class="formulario-inicio" novalidate>
+          <label for="apelido">Seu apelido</label>
+          <input id="apelido" name="apelido" type="text" maxlength="20" autocomplete="off" placeholder="Ex: Ana">
+          <p id="erro-apelido" class="mensagem-validacao" aria-live="polite"></p>
+          <button type="submit" class="botao botao-principal">Iniciar jogo</button>
+        </form>
+
+        <div class="instrucoes">
+          <h2>Como jogar</h2>
+          <p>Digite a resposta e aperte Enter. Voce comeca com 3 vidas.</p>
+        </div>
+      </div>
+
+      <aside class="ranking-bloco" aria-labelledby="ranking-inicial-titulo">
+        <h2 id="ranking-inicial-titulo">Ranking local</h2>
+        <ol id="ranking-inicial" class="ranking-lista"></ol>
+      </aside>
+    </section>
+
+    <section id="tela-jogo" class="tela" aria-labelledby="titulo-jogo" hidden>
+      <header class="topo-jogo">
+        <h1 id="titulo-jogo">Tabuada Run</h1>
+        <button id="botao-voltar-inicio" type="button" class="botao botao-secundario">Inicio</button>
+      </header>
+
+      <div class="layout-jogo">
+        <div class="area-principal">
+          <section class="pergunta-bloco" aria-labelledby="pergunta">
+            <div class="tempo-linha">
+              <div class="barra-tempo" aria-label="Tempo restante da pergunta" role="timer">
+                <div id="barra-tempo-preenchida"></div>
+              </div>
+            </div>
+
+            <p id="pergunta" class="pergunta">1 x 1 = ?</p>
+
+            <form id="form-resposta" class="formulario-resposta" novalidate>
+              <label for="resposta">Resposta</label>
+              <input id="resposta" name="resposta" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+              <button id="botao-responder" type="submit" class="botao botao-principal">Responder</button>
+            </form>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+          </section>
+
+          <section class="cenario" aria-label="Cenario do jogo">
+            <div id="personagem" class="personagem" aria-label="Personagem"></div>
+            <div id="obstaculo" class="obstaculo" aria-label="Obstaculo"></div>
+            <div class="chao"></div>
+          </section>
+        </div>
+
+        <aside class="painel-lateral" aria-label="Placar e historico">
+          <div class="placar">
+            <div>
+              <span>Pontos</span>
+              <strong id="pontuacao">0</strong>
+            </div>
+            <div>
+              <span>Acertos</span>
+              <strong id="acertos">0</strong>
+            </div>
+            <div>
+              <span>Vidas</span>
+              <strong id="vidas">3</strong>
+            </div>
+          </div>
+
+          <section class="historico-bloco" aria-labelledby="historico-titulo">
+            <h2 id="historico-titulo">Ultimas contas</h2>
+            <ol id="historico" class="historico-lista"></ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tela-final" class="tela" aria-labelledby="titulo-final" hidden>
+      <div class="fim-card">
+        <p class="marca">Partida encerrada</p>
+        <h1 id="titulo-final">Fim de jogo!</h1>
+        <dl class="resumo-final">
+          <div>
+            <dt>Jogador</dt>
+            <dd id="final-jogador">-</dd>
+          </div>
+          <div>
+            <dt>Pontuacao final</dt>
+            <dd id="final-pontuacao">0</dd>
+          </div>
+          <div>
+            <dt>Acertos</dt>
+            <dd id="final-acertos">0</dd>
+          </div>
+        </dl>
+
+        <div class="acoes-final">
+          <button id="botao-jogar-novamente" type="button" class="botao botao-principal">Jogar novamente</button>
+          <button id="botao-final-inicio" type="button" class="botao botao-secundario">Voltar ao inicio</button>
+        </div>
+      </div>
+
+      <aside class="ranking-bloco" aria-labelledby="ranking-final-titulo">
+        <h2 id="ranking-final-titulo">Ranking local</h2>
+        <ol id="ranking-final" class="ranking-lista"></ol>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
